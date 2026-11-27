@@ -6,7 +6,7 @@ const ogniTot = 100;
 let incremento = 0;
 let load;
 
-
+//incremento progressBar
 
 document.getElementById("play-btn").addEventListener("click", function () {
 	console.log("Premuto Play!");
@@ -31,15 +31,37 @@ const title = document.getElementById("loading-title");
 /************************ CRONOMETRO ****************************/
 
 // Lo <span> della pagina in cui scrivere il tempo
-const tempoAttuale = document.getElementById("cronometro");
+const tempoAttuale = document.getElementById("cronometro")
+
+
 
 // I tre bottoni del cronometro
 const btnPlay = document.getElementById("play-btn");
+let tempoIniziale = 1;
+let avvia;
+
+btnPlay.addEventListener("click", function () {
+	btnPlay.disabled = true
+	avvia = setInterval(function conta() {
+		if (tempoIniziale < 10) {
+			document.getElementById("cronometro").innerText = tempoIniziale
+			tempoIniziale++
+		} else {
+			document.getElementById("cronometro").innerText = (`Per caricare ci sono voluti ${tempoIniziale} secondi`)
+		}
+	}, 1000);
+
+})
+
+
+
 const btnStop = document.getElementById("stop-btn");
+
+clearInterval("avvia");
 const btnReset = document.getElementById("reset-btn");
 
 //Gestisco gli eventi
-/*btnPlay.addEventListener("click", function () {
+btnPlay.addEventListener("click", function () {
 	console.log("Premuto Play!");
 });
 
@@ -49,4 +71,4 @@ btnStop.addEventListener("click", function () {
 
 btnReset.addEventListener("click", function () {
 	console.log("Premuto Reset!");
-});*/
+});
