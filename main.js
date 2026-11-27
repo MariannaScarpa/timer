@@ -2,6 +2,27 @@
 
 // Il <div> della pagina che funge da progress-bar
 const progressBar = document.getElementById("progress");
+const ogniTot = 100;
+let incremento = 0;
+let load;
+
+
+
+document.getElementById("play-btn").addEventListener("click", function () {
+	console.log("Premuto Play!");
+
+	load = setInterval(function () {
+		if (incremento < 100) {
+			incremento++;
+			progressBar.style.width = incremento + "%";
+		} else {
+			document.getElementById("loading-title").innerText = ("Caricamento completato!");
+			clearInterval(load);
+		}
+	}, ogniTot);
+})
+
+
 
 // Il titolo di questa sezione (Loading...)
 const title = document.getElementById("loading-title");
@@ -18,7 +39,7 @@ const btnStop = document.getElementById("stop-btn");
 const btnReset = document.getElementById("reset-btn");
 
 //Gestisco gli eventi
-btnPlay.addEventListener("click", function () {
+/*btnPlay.addEventListener("click", function () {
 	console.log("Premuto Play!");
 });
 
@@ -28,4 +49,4 @@ btnStop.addEventListener("click", function () {
 
 btnReset.addEventListener("click", function () {
 	console.log("Premuto Reset!");
-});
+});*/
