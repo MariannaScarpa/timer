@@ -36,12 +36,17 @@ const tempoAttuale = document.getElementById("cronometro")
 
 
 // I tre bottoni del cronometro
+
+//play button
 const btnPlay = document.getElementById("play-btn");
 let tempoIniziale = 1;
-let avvia;
+let avvia
 
 btnPlay.addEventListener("click", function () {
 	btnPlay.disabled = true
+	btnReset.disabled = false
+	btnStop.disabled = false
+
 	avvia = setInterval(function conta() {
 		if (tempoIniziale < 10) {
 			document.getElementById("cronometro").innerText = tempoIniziale
@@ -53,11 +58,24 @@ btnPlay.addEventListener("click", function () {
 
 })
 
-
-
+//stop button
 const btnStop = document.getElementById("stop-btn");
 
-clearInterval("avvia");
+btnStop.addEventListener("click", function fermo() {
+
+	clearInterval(avvia)
+	clearInterval(load)
+	btnPlay.disabled = false
+	btnStop.disabled = true
+	btnReset.disabled = false
+
+
+
+})
+
+
+
+
 const btnReset = document.getElementById("reset-btn");
 
 //Gestisco gli eventi
