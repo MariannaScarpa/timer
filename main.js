@@ -40,19 +40,19 @@ const tempoAttuale = document.getElementById("cronometro")
 //play button
 const btnPlay = document.getElementById("play-btn");
 let tempoIniziale = 1;
-let avvia
+let avvia;
 
 btnPlay.addEventListener("click", function () {
-	btnPlay.disabled = true
-	btnReset.disabled = false
-	btnStop.disabled = false
+	btnPlay.disabled = true;
+	btnReset.disabled = false;
+	btnStop.disabled = false;
 
 	avvia = setInterval(function conta() {
 		if (tempoIniziale < 10) {
-			document.getElementById("cronometro").innerText = tempoIniziale
-			tempoIniziale++
+			document.getElementById("cronometro").innerText = tempoIniziale;
+			tempoIniziale++;
 		} else {
-			document.getElementById("cronometro").innerText = (`Per caricare ci sono voluti ${tempoIniziale} secondi`)
+			document.getElementById("cronometro").innerText = (`Per caricare ci sono voluti ${tempoIniziale} secondi`);
 		}
 	}, 1000);
 
@@ -63,20 +63,28 @@ const btnStop = document.getElementById("stop-btn");
 
 btnStop.addEventListener("click", function fermo() {
 
-	clearInterval(avvia)
-	clearInterval(load)
-	btnPlay.disabled = false
-	btnStop.disabled = true
-	btnReset.disabled = false
-
-
-
+	clearInterval(avvia);
+	clearInterval(load);
+	btnPlay.disabled = false;
+	btnStop.disabled = true;
+	btnReset.disabled = false;
 })
 
 
-
-
+//reset button
 const btnReset = document.getElementById("reset-btn");
+
+btnReset.addEventListener("click", function resettare() {
+
+	clearInterval(avvia);
+	clearInterval(load);
+	tempoIniziale = 1;
+	incremento = 0;
+	btnPlay.disabled = false;
+	btnReset.disabled = true;
+	btnStop.disabled = true;
+})
+
 
 //Gestisco gli eventi
 btnPlay.addEventListener("click", function () {
